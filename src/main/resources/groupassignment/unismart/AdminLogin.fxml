@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="groupassignment.unismart.AdminLoginLayoutController">
+    <children>
+        <VBox alignment="CENTER" prefWidth="350.0" spacing="20.0" style="-fx-background-color: #404040;">
+            <children>
+                <Label text="UniSmart" textFill="WHITE">
+                    <font>
+                        <Font name="System Italic" size="56.0" />
+                    </font>
+                </Label>
+                <VBox alignment="CENTER">
+                    <children>
+                        <Label text="Admin Portal." textFill="WHITE">
+                            <font><Font size="18.0" /></font>
+                        </Label>
+                        <Label text="Manage and Moderate." textFill="WHITE">
+                            <font><Font size="18.0" /></font>
+                        </Label>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <AnchorPane prefHeight="600.0" prefWidth="650.0" style="-fx-background-color: #BDBDBD;">
+            <children>
+                <Button fx:id="returnBtn" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleReturn" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #404040; -fx-text-fill: white; -fx-background-radius: 5;" text="← Return">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+
+                <VBox alignment="CENTER" layoutX="145.0" layoutY="125.0" prefWidth="360.0" spacing="30.0">
+                    <children>
+                        <Label text="Log in">
+                            <font>
+                                <Font name="System Bold" size="42.0" />
+                            </font>
+                        </Label>
+
+                        <TextField fx:id="adminUsernameField" prefHeight="50.0" promptText="Admin ID or Email" style="-fx-background-color: white; -fx-background-radius: 0;" />
+
+                        <PasswordField fx:id="adminPasswordField" prefHeight="50.0" promptText="Password" style="-fx-background-color: white; -fx-background-radius: 0;" />
+
+                        <VBox alignment="CENTER" spacing="10.0">
+                            <children>
+                                <Button fx:id="LoginBtn" mnemonicParsing="false" onAction="#handleAdminLogin" prefHeight="55.0" prefWidth="160.0" style="-fx-background-color: #404040; -fx-text-fill: white; -fx-background-radius: 5;" text="Log in">
+                                    <font>
+                                        <Font name="System Bold" size="18.0" />
+                                    </font>
+                                </Button>
+                                <Button fx:id="ForgetPassBtn" mnemonicParsing="false" onAction="#handleBack" style="-fx-background-color: transparent;" text="Forgot Password" textFill="#4d4d4d" />
+                                <Label fx:id="errorLabel" textFill="#e41d1d" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </children>
+</HBox>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="900.0" spacing="10.0" style="-fx-background-color: #404040;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="groupassignment.unismart.AdminAddingDocumentsController">
+    <children>
+        <HBox alignment="CENTER_LEFT" prefHeight="50.0" spacing="10.0">
+            <children>
+                <Button fx:id="returnBtn" mnemonicParsing="false" onAction="#handleReturn" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #555555; -fx-background-radius: 0;" text="← Return" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+                <Region HBox.hgrow="ALWAYS" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </HBox>
+
+        <VBox maxWidth="700.0" spacing="15.0">
+            <children>
+                <Label text="Document Title:" textFill="WHITE">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="titleField" prefHeight="45.0" promptText="Enter document title..." style="-fx-background-color: white; -fx-background-radius: 0;" />
+
+                <Label text="Description:" textFill="WHITE">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Label>
+                <TextArea fx:id="descriptionArea" prefHeight="180.0" promptText="Enter document details..." style="-fx-background-color: white; -fx-background-radius: 0;" wrapText="true" />
+
+                <ComboBox fx:id="categoryComboBox" prefHeight="35.0" prefWidth="200.0" promptText="Select Category" style="-fx-background-color: white;" />
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <Button fx:id="uploadBtn" mnemonicParsing="false" onAction="#handleUploadFile" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 0;" text="Uploaded file  ☁" />
+                        <Label fx:id="fileNameLabel" text="No file chosen..." textFill="WHITE" />
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                    <padding>
+                        <Insets top="30.0" />
+                    </padding>
+                    <children>
+                        <Button fx:id="deleteBtn" mnemonicParsing="false" onAction="#handleDelete" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #FF5252; -fx-background-radius: 0;" text="Delete" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Button>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="cancelBtn" mnemonicParsing="false" onAction="#handleCancel" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #C0C0C0; -fx-background-radius: 0;" text="Cancel" />
+                        <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#handleSave" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: #8E8E8E; -fx-background-radius: 0;" text="Save" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Button>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="40.0" right="40.0" top="10.0" />
+    </padding>
+</VBox>

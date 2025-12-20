@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" prefHeight="600.0" prefWidth="900.0" spacing="20.0" style="-fx-background-color: #404040;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="groupassignment.unismarttt.DocumentEditorController">
+    <children>
+        <HBox alignment="CENTER" prefHeight="60.0" spacing="40.0" style="-fx-background-color: #333333;">
+            <children>
+                <Button fx:id="LogoutBtn" onAction="#handleLogout" style="-fx-background-color: white;" text="Log out" />
+                <Button disable="true" text="Documents" />
+                <Button fx:id="BlogBtn" text="Blogs" />
+                <Button fx:id="DashBtn" text="Dashboard" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Admin &quot;No.&quot;" textFill="WHITE" />
+            </children>
+            <padding><Insets left="20.0" right="20.0" /></padding>
+        </HBox>
+
+        <VBox maxWidth="750.0" spacing="15.0">
+            <children>
+                <Label text="Document Title:" textFill="WHITE"><font><Font size="16.0" /></font></Label>
+                <TextField fx:id="titleField" prefHeight="40.0" promptText="Campus Location and Facilities" />
+
+                <Label text="Description:" textFill="WHITE"><font><Font size="16.0" /></font></Label>
+                <TextArea fx:id="descriptionArea" prefHeight="150.0" wrapText="true" />
+
+                <ComboBox fx:id="categoryBox" prefWidth="200.0" promptText="Campus Central" />
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button fx:id="UploadBtn" onAction="#handleFileUpload" text="Uploaded file ☁" />
+                    <Label fx:id="fileNameLabel" text="Campus_Loca...pdf" textFill="WHITE" />
+                </HBox>
+
+                <HBox alignment="BOTTOM_LEFT" spacing="20.0">
+                    <padding><Insets top="20.0" /></padding>
+                    <Button fx:id="DeleteBtn" onAction="#handleDelete" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #FF5252;" text="Delete" textFill="WHITE" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="CancelBtn" onAction="#handleCancel" prefHeight="40.0" prefWidth="100.0" text="Cancel" />
+                    <Button fx:id="SaveBtn" onAction="#handleSave" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #888;" text="Save" textFill="WHITE" />
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>

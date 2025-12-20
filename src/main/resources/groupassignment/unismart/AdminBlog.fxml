@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" prefHeight="600.0" prefWidth="900.0" spacing="30.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="groupassignment.unismart.AdminBlogController">
+    <children>
+        <HBox alignment="CENTER" prefHeight="60.0" spacing="40.0" style="-fx-background-color: #333333;">
+            <children>
+                <Button fx:id="logout" text="Log out" />
+                <Button fx:id="DocTransfer" text="Document" />
+                <Button style="-fx-background-color: #888;" text="Blog" textFill="WHITE" />
+                <Button fx:id="DashTransfer" text="Dashboard" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Admin &quot;No.&quot;" textFill="WHITE" />
+            </children>
+            <padding><Insets left="20.0" right="20.0" /></padding>
+        </HBox>
+
+        <Label text="Posted Blogs">
+            <font><Font name="System Bold" size="24.0" /></font>
+        </Label>
+
+        <VBox fx:id="blogContainer" maxWidth="800.0" spacing="10.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-border-color: #DDD; -fx-padding: 10;">
+                    <children>
+                        <Button fx:id="deleteBtn" onAction="#handleDeletePost" style="-fx-background-color: #FF5252;" text="Delete" textFill="WHITE" />
+                        <Label maxWidth="Infinity" text="Does anyone know good places to study on campus when the library is full?" HBox.hgrow="ALWAYS" />
+                        <Label text="˃" textFill="#888" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS" />
+
+        <HBox alignment="CENTER_RIGHT" spacing="5.0">
+            <padding><Insets bottom="20.0" right="20.0" /></padding>
+            <Label text="Page:" />
+            <Button text="1" />
+            <Button style="-fx-background-color: #888;" text="2" textFill="WHITE" />
+            <Button text="3" />
+            <Label text="˃" />
+        </HBox>
+    </children>
+</VBox>

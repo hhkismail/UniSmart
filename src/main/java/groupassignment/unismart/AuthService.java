@@ -14,6 +14,11 @@ public class AuthService {
         }
     }
 
+    public void loadUsersFromFile(String dataFolder) {
+        FileStoreData fileStore = new FileStoreData(dataFolder);
+        this.accounts = fileStore.loadAccounts();
+    }
+
     public ArrayList<UserAccount> getAllAccounts() {
         return accounts;
     }

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="720.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="groupassignment.unismart.HomePageController">
+    <top>
+        <HBox alignment="CENTER_RIGHT" prefHeight="80.0" style="-fx-background-color: #404040; -fx-padding: 0 30 0 30;">
+            <children>
+                <Label text="UniSmart" textFill="WHITE">
+                    <font>
+                        <Font name="System Italic" size="36.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <HBox alignment="CENTER" spacing="10.0">
+                            <children>
+                                <Circle fill="WHITE" radius="20.0" />
+                                <Label fx:id="studentIdLabel" text="Student ID: " textFill="WHITE">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="220.0" spacing="10.0" style="-fx-background-color: #B0B0B0;">
+            <padding>
+                <Insets top="40.0" />
+            </padding>
+            <children>
+                <Button maxWidth="Infinity" prefHeight="50.0" style="-fx-background-color: #D0D0D0; -fx-border-color: #888; -fx-border-width: 1 0 1 0;" text="Home" />
+                <Button fx:id="AIChatBtn" maxWidth="Infinity" prefHeight="50.0" onAction="#handleAIChat" style="-fx-background-color: transparent;" text="AI Chat Assistance" />
+                <Button fx:id="DocsBtn" maxWidth="Infinity" prefHeight="50.0" onAction="#handleDocuments" style="-fx-background-color: transparent;" text="Documents" />
+                <Button fx:id="BlogBtn" maxWidth="Infinity" prefHeight="50.0" onAction="#handleBlogs" style="-fx-background-color: transparent;" text="Blogs" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button fx:id="SettingBtn" maxWidth="Infinity" prefHeight="50.0" onAction="#handleSettings" style="-fx-background-color: transparent;" text="⚙ Settings">
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: white;">
+            <padding>
+                <Insets top="60.0" />
+            </padding>
+            <children>
+                <VBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Label text="Welcome to UniSmart">
+                            <font>
+                                <Font size="36.0" />
+                            </font>
+                        </Label>
+                        <Label text="Clear your doubts and share your experience" textFill="#555555">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="15.0">
+                    <children>
+                        <Label text="How to help you today ?">
+                            <font>
+                                <Font size="16.0" />
+                            </font>
+                        </Label>
+                        <HBox alignment="CENTER" maxWidth="500.0" style="-fx-border-color: #444; -fx-border-width: 2;">
+                            <children>
+                                <Label style="-fx-padding: 10;" text="🔍" />
+                                <TextField fx:id="SearchBar" promptText="Search..." style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="20.0">
+                    <children>
+                        <Label text="Quick Buttons:">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="VisaBtn" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #404040; -fx-background-radius: 10;" text="Visa Requirements" textFill="WHITE" />
+                        <Button fx:id="ITBtn" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #404040; -fx-background-radius: 10;" text="IT &amp; LMS" textFill="WHITE" />
+                        <Button fx:id="CampusBtn" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #404040; -fx-background-radius: 10;" text="Campus Facilities" textFill="WHITE" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

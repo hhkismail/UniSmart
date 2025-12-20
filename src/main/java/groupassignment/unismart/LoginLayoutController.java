@@ -1,0 +1,115 @@
+package groupassignment.unismart;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import java.util.ArrayList;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+
+public class LoginLayoutController {
+
+    @FXML
+    private TextField idField;
+
+    @FXML
+    private PasswordField passwordField;
+
+    @FXML
+    private Button loginBtn;
+
+    @FXML
+    private Button returnBtn;
+
+    @FXML
+    private Hyperlink ForgetBtn;
+
+    @FXML
+    private Label errorLabel;
+
+    // 1. Create the Gatekeeper (AuthService)
+    private AuthService authService = new AuthService(new ArrayList<>());
+
+    @FXML
+    public void initialize() {
+        // 2. Clear error label and LOAD the students from the file immediately
+        if (errorLabel != null) {
+            errorLabel.setText("");
+        }
+
+        // This fills the list so the login actually has data to compare
+        authService.loadUsersFromFile("data");
+    }
+
+    @FXML
+    void handleLogin(ActionEvent event) {
+        String input = idField.getText();
+        String password = passwordField.getText();
+
+        if (input.isEmpty() || password.isEmpty()) {
+            errorLabel.setText("Error: Please fill in all fields.");
+            return;
+        }
+
+        UserAccount account = authService.login(input, password);
+
+        if (account != null) {
+            if (account.getUser() instanceof Student) {
+                try {
+                    // 1. Create a loader to open the Home Page
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("HomePage.fxml"));
+                    Parent root = loader.load();
+
+                    // 2. Get the controller of the Home Page
+                    HomePageController homeController = loader.getController();
+
+                    // 3. PASS THE ID: This tells the Home Page which ID to show
+                    homeController.setDisplayName(account.getUser().getUserID());
+
+                    // 4. Change the screen
+                    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                    stage.setScene(new Scene(root));
+                    stage.show();
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    errorLabel.setText("Error: Could not load Home Page file.");
+                }
+            } else {
+                errorLabel.setText("Admins must use the Admin Login.");
+            }
+        } else {
+            errorLabel.setText("Invalid ID/Email or Password!");
+        }
+    }
+    @FXML
+    void handleReturn(ActionEvent event) {
+        SceneSwitcher.switchTo(event, "RoleInterface.fxml");
+    }
+
+    @FXML
+    void handleForgotPassword(ActionEvent event) {
+        // 1. Create an Information Alert
+        Alert alert = new Alert(AlertType.INFORMATION);
+
+        // 2. Set the window title and header
+        alert.setTitle("Account Recovery");
+        alert.setHeaderText("Forgot your Password?");
+
+        // 3. Provide the instruction for the student
+        alert.setContentText("For security reasons, password resets must be handled by the IT Department.\n\n" +
+                "Please email: it-support@taylors.edu.my\n" +
+                "Or visit the IT helpdesk at Block A, Level 4.");
+
+        // 4. Show the alert and wait for the user to click "OK"
+        alert.showAndWait();
+    }
+
+
+}
