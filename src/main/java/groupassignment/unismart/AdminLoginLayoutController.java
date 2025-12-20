@@ -17,6 +17,17 @@ public class AdminLoginLayoutController {
     @FXML
     private Label errorLabel;
 
+    private AuthService authService = new AuthService(null);
+
+    @FXML
+    public void initialize() {
+        if (errorLabel != null) {
+            errorLabel.setText("");
+        }
+        // Load accounts from file
+        authService.loadUsersFromFile("data");
+    }
+
     @FXML
     void handleAdminLogin(ActionEvent event) {
         String username = adminUsernameField.getText();
@@ -25,24 +36,34 @@ public class AdminLoginLayoutController {
         // Basic validation logic
         if (username.isEmpty() || password.isEmpty()) {
             errorLabel.setText("Required fields are empty.");
-        } else if (username.equals("admin") && password.equals("admin123")) {
-            errorLabel.setText("");
-            System.out.println("Admin Login Successful! Loading Dashboard...");
+            return;
+        }
 
-            try {
-                // Create Admin object and store in ServiceManager
-                Admin admin = new Admin("ADMIN001", username, username + "@unismart.edu", "STAFF001");
-                ServiceManager.getInstance().setCurrentAdmin(admin);
+        // Authenticate using AuthService
+        UserAccount account = authService.login(username, password);
 
-                // Switch to AdminDashBoard using FXML
-                SceneSwitcher.switchTo(event, "AdminLogin.fxml");
+        if (account != null) {
+            if (account.getUser() instanceof Admin) {
+                Admin admin = (Admin) account.getUser();
+                errorLabel.setText("");
+                System.out.println("Admin Login Successful! Loading Dashboard...");
 
-            } catch (Exception e) {
-                e.printStackTrace();
-                errorLabel.setText("Error: Could not initialize admin portal.");
+                try {
+                    // Store admin in ServiceManager
+                    ServiceManager.getInstance().setCurrentAdmin(admin);
+
+                    // Switch to AdminDashBoard using FXML
+                    SceneSwitcher.switchTo(event, "AdminDashBoard.fxml");
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    errorLabel.setText("Error: Could not initialize admin portal.");
+                }
+            } else {
+                errorLabel.setText("This account is not an Admin. Use Student Login.");
             }
         } else {
-            errorLabel.setText("Invalid Admin ID or Password.");
+            errorLabel.setText("Invalid Admin ID/Email or Password.");
         }
     }
 

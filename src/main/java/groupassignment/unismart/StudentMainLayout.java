@@ -15,6 +15,9 @@ import javafx.collections.ObservableList;
 
 public class StudentMainLayout {
 
+    // Singleton instance for controllers to access
+    private static StudentMainLayout instance;
+
     private BorderPane root;
 
     private Stage stage;
@@ -48,6 +51,9 @@ public class StudentMainLayout {
                              DashboardService dashboardService,
                              Student student) {
 
+        // Set singleton instance
+        instance = this;
+
         this.stage = stage;
 
         this.dataStore = dataStore;
@@ -68,6 +74,13 @@ public class StudentMainLayout {
         // ✅ FIXED: Removed stray "default" keyword
         showHome();
         highlight(btnHome);
+    }
+
+    /**
+     * Get the singleton instance for controllers to access navigation
+     */
+    public static StudentMainLayout getInstance() {
+        return instance;
     }
 
     public Parent getRoot() {
@@ -208,7 +221,7 @@ public class StudentMainLayout {
         return root;
     }
 
-    private void showHome() {
+    public void showHome() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("HomePage.fxml"));
             Parent root = loader.load();

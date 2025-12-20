@@ -12,6 +12,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import javafx.scene.control.Label;
+
 public class DashboardController {
 
     @FXML private LineChart<String, Number> activeUsersChart;
@@ -20,9 +22,16 @@ public class DashboardController {
     @FXML private Button logout;
     @FXML private Button DocTransfer;
     @FXML private Button BlogTransfer;
+    @FXML private Label adminLabel;
 
     @FXML
     public void initialize() {
+        // Display admin name
+        Admin currentAdmin = ServiceManager.getInstance().getCurrentAdmin();
+        if (adminLabel != null && currentAdmin != null) {
+            adminLabel.setText("Admin: " + currentAdmin.getName());
+        }
+
         setupLineChart();
         setupBarChart();
         setupPieChart();
@@ -66,7 +75,7 @@ public class DashboardController {
     
     @FXML 
     void goToDocuments(ActionEvent event) { 
-        navigateToFXML("AddingDocuments.fxml", event);
+        navigateToFXML("AdminDocuments.fxml", event);
     }
     
     @FXML 

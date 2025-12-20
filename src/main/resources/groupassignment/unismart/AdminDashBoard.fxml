@@ -15,7 +15,7 @@
                 <Button fx:id="BlogTransfer" mnemonicParsing="false" onAction="#goToBlogs" style="-fx-background-color: transparent;" text="Blog" textFill="WHITE" />
                 <Button mnemonicParsing="false" style="-fx-background-color: #888;" text="Dashboard" textFill="WHITE" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Label text="Admin &quot;No.&quot;" textFill="WHITE">
+                <Label fx:id="adminLabel" text="Admin" textFill="WHITE">
                     <font><Font size="14.0" /></font>
                 </Label>
             </children>

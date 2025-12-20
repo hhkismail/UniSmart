@@ -74,24 +74,18 @@ public class SettingsController {
     }
 
     /**
-     * Navigates back to the Dashboard.
+     * Navigates back to the Home page.
      */
     @FXML
     void handleReturn(ActionEvent event) {
-        // Try to switch to the "home" tab inside the main TabPane first.
-        // Replace "mainTabPane" and "homeTab" with the fx:id of your TabPane and the
-        // target Tab.
-    //    if(returnBtn !=null){
-    //     returnBtn.setOnAction(event ->{
-    //        StudentMainLayout layout = StudentMainLayout.getInstance();
-    //             if (layout != null) {
-    //                 // keep the sidebar and switch the center to the Home page
-    //                 layout.showHome();
-    //             } else {
-    //                 System.err.println("StudentMainLayout instance not available; cannot navigate to Home.");
-    //             } 
-    //     });
-    //    }
+        StudentMainLayout layout = StudentMainLayout.getInstance();
+        if (layout != null) {
+            // keep the sidebar and switch the center to the Home page
+            layout.showHome();
+        } else {
+            // fallback: navigate to HomePage.fxml if layout not available
+            navigateToFXML("HomePage.fxml", event);
+        }
     }
 
     /**
