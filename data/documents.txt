@@ -1,0 +1,3 @@
+D002|IT & LMS|Technology|Guide to LMS and student email|uploads/lms.pdf|A001
+D001|Visa Guide|Administration|Visa information|uploads/visa.pdf|A001
+D003|Visa Guide|visa|visa|uploads/Visa Guide_2.pdf|A001

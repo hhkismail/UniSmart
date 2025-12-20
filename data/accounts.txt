@@ -1,0 +1,2 @@
+U001|STUDENT|Ali Test|ali@test.com|S1001|Computer Science||1234||078629876298|taylors
+U002|ADMIN|Hammas Test|hammas@test.com||||1234|||
