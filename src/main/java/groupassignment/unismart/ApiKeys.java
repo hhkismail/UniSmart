@@ -5,7 +5,7 @@ import java.util.Properties;
 
 public class ApiKeys {
 
-    private static final String CONFIG_FILE = "/config.properties";
+    private static final String CONFIG_FILE = "/config.properties.example";
     
     public static final String OPENAI_API_KEY = loadApiKey();
 
@@ -28,11 +28,11 @@ public class ApiKeys {
                 }
             }
         } catch (Exception e) {
-            System.err.println("Warning: Could not load config.properties: " + e.getMessage());
+            System.err.println("Warning: Could not load config.properties.example: " + e.getMessage());
         }
 
         // No key found
-        System.err.println("⚠️ OPENAI_API_KEY not found in environment variable or config.properties");
+        System.err.println("⚠️ OPENAI_API_KEY not found in environment variable or config.properties.example");
         return null;
     }
 

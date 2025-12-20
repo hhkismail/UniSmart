@@ -11,6 +11,7 @@ module groupassignment.unismart {
     requires langchain4j.open.ai;
     requires langchain4j.easy.rag;
 
+    requires org.apache.commons.io;
     // Utilities
     requires java.desktop; // For Desktop.open() to open files
     requires java.net.http;
