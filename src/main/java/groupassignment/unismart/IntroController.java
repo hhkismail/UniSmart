@@ -13,7 +13,6 @@ public class IntroController {
 
     @FXML
     void handleGoToAdminLogin(ActionEvent event) {
-        // You can add this once we start the Admin part
-        // SceneSwitcher.switchTo(event, "AdminLoginLayout.fxml");
+        SceneSwitcher.switchTo(event, "AdminLogin.fxml");
     }
 }

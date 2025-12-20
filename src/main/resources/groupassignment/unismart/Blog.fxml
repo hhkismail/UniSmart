@@ -6,7 +6,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="720.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="720.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="groupassignment.unismart.BlogController">
     <top>
         <HBox alignment="CENTER_RIGHT" prefHeight="80.0" style="-fx-background-color: #404040; -fx-padding: 0 30 0 30;">
             <children>
@@ -54,39 +54,19 @@
                 </VBox>
 
                 <HBox alignment="CENTER_RIGHT">
-                    <Button fx:id="AddPostBtn" style="-fx-background-color: #404040; -fx-background-radius: 50;" text="+" textFill="WHITE">
+                    <Button fx:id="AddPostBtn" onAction="#handleAddBlog" style="-fx-background-color: #404040; -fx-background-radius: 50;" text="+" textFill="WHITE">
                         <font><Font name="System Bold" size="24.0" /></font>
                     </Button>
                 </HBox>
 
                 <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: white;" VBox.vgrow="ALWAYS">
                     <content>
-                        <VBox spacing="15.0">
-                            <HBox alignment="CENTER_LEFT" style="-fx-border-color: #ccc; -fx-padding: 20; -fx-cursor: hand;">
-                                <children>
-                                    <Label maxWidth="Infinity" text="Does anyone know good places to study on campus when the library is full?" HBox.hgrow="ALWAYS">
-                                        <font><Font name="System Bold" size="14.0" /></font>
-                                    </Label>
-                                    <Label text="˃" textFill="#999" />
-                                </children>
-                            </HBox>
-
-                            <VBox spacing="10.0" style="-fx-border-color: #ccc; -fx-padding: 20;">
-                                <children>
-                                    <HBox alignment="CENTER_LEFT">
-                                        <Label maxWidth="Infinity" text="What are some strategies to overcome stress or burnout?" HBox.hgrow="ALWAYS">
-                                            <font><Font name="System Bold" size="14.0" /></font>
-                                        </Label>
-                                        <Label text="˅" textFill="#999" />
-                                    </HBox>
-                                    <Label text="Some methods I use are: &#10; • Break big tasks into small steps...&#10; • Use the 45-min study rule..." textFill="#444" />
-                                </children>
-                            </VBox>
+                        <VBox fx:id="blogListContainer" spacing="15.0">
                         </VBox>
                     </content>
                 </ScrollPane>
 
-                <HBox alignment="CENTER_RIGHT" spacing="5.0">
+                <HBox fx:id="paginationContainer" alignment="CENTER_RIGHT" spacing="5.0">
                     <children>
                         <Label text="Page: " />
                         <Button style="-fx-background-color: white; -fx-border-color: #ccc;" text="1" />

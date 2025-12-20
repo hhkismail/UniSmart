@@ -3,6 +3,7 @@ module groupassignment.unismart {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
+    requires javafx.base;
 
     // LangChain4j Standard Module Names
     requires langchain4j;
@@ -11,6 +12,7 @@ module groupassignment.unismart {
     requires langchain4j.easy.rag;
 
     // Utilities
+    requires java.desktop; // For Desktop.open() to open files
     requires java.net.http;
     requires java.sql;
     requires org.slf4j;

@@ -61,25 +61,35 @@ public class LoginLayoutController {
 
         if (account != null) {
             if (account.getUser() instanceof Student) {
+                Student student = (Student) account.getUser();
+                // Store current student in ServiceManager
+                ServiceManager.getInstance().setCurrentStudent(student);
+                
+                // Use StudentMainLayout like before, but it will use FXML for content
                 try {
-                    // 1. Create a loader to open the Home Page
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("HomePage.fxml"));
-                    Parent root = loader.load();
-
-                    // 2. Get the controller of the Home Page
-                    HomePageController homeController = loader.getController();
-
-                    // 3. PASS THE ID: This tells the Home Page which ID to show
-                    homeController.setDisplayName(account.getUser().getUserID());
-
-                    // 4. Change the screen
                     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                    stage.setScene(new Scene(root));
+                    
+                    // Create services (they should already be in ServiceManager, but ensure they're available)
+                    FileDataStore dataStore = ServiceManager.getInstance().getDataStore();
+                    AuthService authSvc = ServiceManager.getInstance().getAuthService();
+                    DocumentService docSvc = ServiceManager.getInstance().getDocumentService();
+                    BlogService blogSvc = ServiceManager.getInstance().getBlogService();
+                    ChatService chatSvc = ServiceManager.getInstance().getChatService();
+                    DashboardService dashSvc = ServiceManager.getInstance().getDashboardService();
+                    
+                    // Create StudentMainLayout which will handle navigation
+                    StudentMainLayout mainLayout = new StudentMainLayout(
+                        stage, dataStore, authSvc, docSvc, blogSvc, chatSvc, dashSvc, student
+                    );
+                    
+                    Scene scene = new Scene(mainLayout.getRoot(), 1100, 700);
+                    stage.setScene(scene);
+                    stage.setTitle("UniSmart - Student Portal");
                     stage.show();
-
-                } catch (IOException e) {
+                    
+                } catch (Exception e) {
                     e.printStackTrace();
-                    errorLabel.setText("Error: Could not load Home Page file.");
+                    errorLabel.setText("Error: Could not initialize student portal.");
                 }
             } else {
                 errorLabel.setText("Admins must use the Admin Login.");
@@ -105,7 +115,7 @@ public class LoginLayoutController {
         // 3. Provide the instruction for the student
         alert.setContentText("For security reasons, password resets must be handled by the IT Department.\n\n" +
                 "Please email: it-support@taylors.edu.my\n" +
-                "Or visit the IT helpdesk at Block A, Level 4.");
+                "Or visit the IT helpdesk at Block A, Level 2.");
 
         // 4. Show the alert and wait for the user to click "OK"
         alert.showAndWait();

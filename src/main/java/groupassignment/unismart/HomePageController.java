@@ -26,13 +26,24 @@ public class HomePageController {
 
     @FXML
     private Label studentIdLabel; // This matches the fx:id we just added
+    
+    private java.util.function.Consumer<String> onQuestionCallback;
 
-    // This method receives the ID and adds your custom text prefix
-    public void setDisplayName(String id) {
+    // This method receives the ID and name and displays in format: "Student Id: value Name: value"
+    public void setDisplayName(String studentId, String name) {
         if (studentIdLabel != null) {
-            // This will display: THE STUDENT IS: 03100
-            studentIdLabel.setText("STUDENT ID: " + id);
+            studentIdLabel.setText("Student Id: " + studentId + " Name: " + name);
         }
+    }
+    
+    // Overloaded method for backward compatibility (only receives ID)
+    public void setDisplayName(String id) {
+        setDisplayName(id, ""); // Call the main method with empty name
+    }
+    
+    // Set callback for when user asks a question (from quick buttons or search)
+    public void setOnQuestionCallback(java.util.function.Consumer<String> callback) {
+        this.onQuestionCallback = callback;
     }
     
     @FXML
@@ -54,16 +65,41 @@ public class HomePageController {
             SettingBtn.setOnAction(this::handleSettings);
         }
         if (VisaBtn != null) {
-            VisaBtn.setOnAction(e -> navigateToAIChat("Visa requirements"));
+            VisaBtn.setOnAction(e -> {
+                if (onQuestionCallback != null) {
+                    onQuestionCallback.accept("Visa requirements");
+                } else {
+                    navigateToAIChat("Visa requirements");
+                }
+            });
         }
         if (ITBtn != null) {
-            ITBtn.setOnAction(e -> navigateToAIChat("IT and LMS"));
+            ITBtn.setOnAction(e -> {
+                if (onQuestionCallback != null) {
+                    onQuestionCallback.accept("IT and LMS");
+                } else {
+                    navigateToAIChat("IT and LMS");
+                }
+            });
         }
         if (CampusBtn != null) {
-            CampusBtn.setOnAction(e -> navigateToAIChat("Campus facilities"));
+            CampusBtn.setOnAction(e -> {
+                if (onQuestionCallback != null) {
+                    onQuestionCallback.accept("Campus facilities");
+                } else {
+                    navigateToAIChat("Campus facilities");
+                }
+            });
         }
         if (SearchBar != null) {
-            SearchBar.setOnAction(e -> navigateToAIChat(SearchBar.getText()));
+            SearchBar.setOnAction(e -> {
+                String query = SearchBar.getText();
+                if (onQuestionCallback != null && query != null && !query.trim().isEmpty()) {
+                    onQuestionCallback.accept(query.trim());
+                } else {
+                    navigateToAIChat(query);
+                }
+            });
         }
     }
     

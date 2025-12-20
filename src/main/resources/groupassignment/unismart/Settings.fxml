@@ -59,7 +59,7 @@
                     <children>
                         <VBox spacing="8.0">
                             <Label text="Full Name" textFill="#333333" />
-                            <TextField fx:id="userNameField" maxWidth="400.0" prefHeight="40.0" style="-fx-background-radius: 0;" />
+                            <TextField fx:id="userNameField" editable="false" maxWidth="400.0" prefHeight="40.0" style="-fx-background-radius: 0; -fx-background-color: #D3D3D3;" />
                         </VBox>
 
                         <VBox spacing="8.0">
@@ -70,11 +70,6 @@
                         <VBox spacing="8.0">
                             <Label text="Personal Email" textFill="#333333" />
                             <TextField fx:id="personalEmailField" maxWidth="400.0" prefHeight="40.0" style="-fx-background-radius: 0;" />
-                        </VBox>
-
-                        <VBox spacing="8.0">
-                            <Label text="Theme Preference" textFill="#333333" />
-                            <ComboBox fx:id="themeSelector" prefHeight="40.0" prefWidth="200.0" promptText="Select Theme" />
                         </VBox>
 
                         <HBox spacing="15.0">

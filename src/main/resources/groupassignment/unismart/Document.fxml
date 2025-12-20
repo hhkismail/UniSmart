@@ -14,7 +14,7 @@
             <children>
                 <VBox alignment="CENTER" spacing="5.0">
                     <children>
-                        <Label text="University Information Library">
+                        <Label text="University Information">
                             <font>
                                 <Font name="System Bold" size="40.0" />
                             </font>
@@ -58,6 +58,7 @@
                                                     </font>
                                                 </Label>
                                                 <Label text="Details about the campus community..." textFill="#444" wrapText="true" />
+                                                <Button style="-fx-background-color: transparent;" text="Download PDF" textFill="#0066cc" underline="true" />
                                             </children>
                                         </VBox>
                                     </children>

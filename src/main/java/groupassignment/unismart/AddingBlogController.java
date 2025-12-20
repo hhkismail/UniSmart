@@ -1,4 +1,4 @@
-package groupassignment.unismarttt;
+package groupassignment.unismart;
 
 import javafx.event.ActionEvent;
 

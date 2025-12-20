@@ -1,3 +1,18 @@
 D002|IT & LMS|Technology|Guide to LMS and student email|uploads/lms.pdf|A001
 D001|Visa Guide|Administration|Visa information|uploads/visa.pdf|A001
 D003|Visa Guide|visa|visa|uploads/Visa Guide_2.pdf|A001
+D004|Appeal For Reinstatement|Academic|Appeal form for reinstatement|uploads/Appeal for Reinstatement.pdf|A001
+D005|Application For Change Of Intake Form|Academic|Application form for change of intake|uploads/Application for Change of Intake Form.pdf|A001
+D006|Deferment Of Studies|Academic|Information about deferment of studies|uploads/Deferment of Studies.pdf|A001
+D007|Fees Refund|Financial|Information about fees refund procedures|uploads/Fees Refund.pdf|A001
+D008|Inter|Academic|Information about inter-semester or intermediate studies|uploads/Inter.pdf|A001
+D009|Office 365 Self Service Password Reset|Technology|Office 365 self-service password reset guide|uploads/Office 365 Self Service Password Reset.pdf|A001
+D010|Programme Withdrawal|Academic|Information about programme withdrawal procedures|uploads/Programme Withdrawal.pdf|A001
+D011|Request For Module Subject Withdrawal|Academic|Request form for module/subject withdrawal|uploads/Request for Module Subject Withdrawal.pdf|A001
+D012|Student Email|Student Services|Guide to student email setup and usage|uploads/Student Email.pdf|A001
+D013|Student Handbook & Campus Faciities|Campus Life|Student handbook and campus facilities information|uploads/Student Handbook & campus faciities.pdf|A001
+D014|Student ID|Student Services|Information about student ID card and how to obtain it|uploads/Student ID.pdf|A001
+D015|Taylor's PTPTN Booklet Guidelines And Procedures 2025|Financial|PTPTN booklet with guidelines and procedures|uploads/Taylor's PTPTN Booklet Guidelines and Procedures 2025.pdf|A001
+D016|TC Foundation Programme (Semester Dates Of Advanced Feb 2026 Intake)|Academic|Foundation programme information and semester dates|uploads/TC Foundation Programme (Semester Dates of Advanced Feb 2026 intake).pdf|A001
+D017|Visa Guide|Administration|Visa information and guidelines for international students|uploads/Visa Guide.pdf|A001
+D018|Visa Guide|Administration|Visa information and guidelines for international students|uploads/Visa Guide_1.pdf|A001

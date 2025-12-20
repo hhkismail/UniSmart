@@ -25,12 +25,25 @@ public class UniSmartApp extends Application {
         authService = new AuthService(dataStore.loadAccounts());
         documentService = new DocumentService(dataStore.loadDocuments());
 
+        // Automatically load documents from uploads folder
+        int loadedCount = documentService.loadDocumentsFromUploadsFolder();
+        if (loadedCount > 0) {
+            // Save newly loaded documents to persist them
+            dataStore.saveDocuments(documentService.getAllDocuments());
+            System.out.println("💾 Saved " + loadedCount + " new document(s) to data store");
+        }
+
         // ✅ FIXED: Passed 'dataStore' as the first argument
         blogService = new BlogService(dataStore, dataStore.loadBlogs());
 
         chatService = new ChatService(new ArrayList<>(), documentService);
 
         dashboardService = new DashboardService(authService, documentService, blogService, chatService);
+        
+        // Initialize ServiceManager with all services
+        ServiceManager.getInstance().initialize(
+            dataStore, authService, documentService, blogService, chatService, dashboardService
+        );
 
         // Use FXML for login screen
         try {

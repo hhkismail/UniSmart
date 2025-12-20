@@ -81,7 +81,11 @@
                                 <Label fx:id="sourceTitleLabel" text="Campus Location and Facilities" wrapText="true">
                                     <font><Font name="System Bold" size="16.0" /></font>
                                 </Label>
+                                <Label fx:id="sourcePathLabel" text="—" wrapText="true">
+                                    <font><Font size="11.0" /></font>
+                                </Label>
                                 <Button fx:id="ViewBtnTransfer" style="-fx-background-color: transparent;" text="View the Document" textFill="#0066cc" underline="true" />
+                                <Button fx:id="DownloadBtn" style="-fx-background-color: transparent;" text="Download PDF" textFill="#0066cc" underline="true" />
                             </children>
                         </VBox>
                     </children>

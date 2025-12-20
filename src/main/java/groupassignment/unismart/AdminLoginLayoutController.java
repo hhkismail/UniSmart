@@ -28,7 +28,19 @@ public class AdminLoginLayoutController {
         } else if (username.equals("admin") && password.equals("admin123")) {
             errorLabel.setText("");
             System.out.println("Admin Login Successful! Loading Dashboard...");
-            // Switch to Dashboard logic here
+
+            try {
+                // Create Admin object and store in ServiceManager
+                Admin admin = new Admin("ADMIN001", username, username + "@unismart.edu", "STAFF001");
+                ServiceManager.getInstance().setCurrentAdmin(admin);
+
+                // Switch to AdminDashBoard using FXML
+                SceneSwitcher.switchTo(event, "AdminLogin.fxml");
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                errorLabel.setText("Error: Could not initialize admin portal.");
+            }
         } else {
             errorLabel.setText("Invalid Admin ID or Password.");
         }
@@ -38,8 +50,10 @@ public class AdminLoginLayoutController {
     void handleBack(ActionEvent event) {
         System.out.println("Forgot Password clicked.");
     }
+
     @FXML
     void handleReturn(ActionEvent event) {
         System.out.println("Returning to Selection Screen...");
+        SceneSwitcher.switchTo(event, "RoleInterface.fxml");
     }
 }
