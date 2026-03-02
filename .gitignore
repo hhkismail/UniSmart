@@ -40,4 +40,4 @@ build/
 
 ### Configuration Files ###
 # Exclude actual config file with API keys
-src/main/resources/config.properties.example
+src/main/resources/config.properties
