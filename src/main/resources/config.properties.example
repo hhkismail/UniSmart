@@ -2,5 +2,4 @@
 # Copy this file to config.properties and add your actual API key
 # DO NOT commit config.properties to version control
 
-OPENAI_API_KEY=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
-
+OPENAI_API_KEY=your_openai_api_key_here
